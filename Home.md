@@ -2,7 +2,7 @@
 
 A major part of DataCamp's interactive learning is centered around automated and meaningful feedback. When a student has submits an incorrect answer, the system tells the student what he or she is doing wrong. These so-called submission correctness tests, or SCTs, should guide the student towards the solution in a manner that is not too obvious but still helpful and informative. The design of good SCTs is challenging; `testwhat` is here to make it as effortless and easy as possible.
 
-The `testwhat` package is a wrapper around [Hadley Wickham's `testthat` package](https://github.com/Data-Camp/testthat), the de facto standard of unit testing in R. You can use `testwhat` to write your own unit tests, that test whether a student correctly solved an exercise. Next to that, `testwhat` provides a bunch of tests to test object definitions, function calls, function definitions, for loops, while loops, and many more.
+The `testwhat` package is a wrapper around [Hadley Wickham's `testthat` package](https://github.com/Data-Camp/testthat), the de facto standard of unit testing in R. `testwhat` provides a bunch of tests to test object definitions, function calls, function definitions, for loops, while loops, and many more. You can also use `testwhat` to write your own unit tests that check whether a student correctly solved an exercise.
 
 # How does it work?
 
