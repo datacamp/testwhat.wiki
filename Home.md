@@ -8,10 +8,6 @@ A major part of DataCamp's interactive learning is centered around automated and
 
 The `testwhat` package is a wrapper around [Hadley Wickham's `testthat` package](https://github.com/Data-Camp/testthat), the de facto standard of unit testing in R. You can use `testwhat` to write your own unit tests, that test whether a student correctly solved an exercise. Next to that, `testwhat` provides a bunch of tests to test object definitions, function calls, function definitions, for loops, while loops, and many more.
 
-# How to use it?
-
-Have a look at all the examples in this wiki.
-
 # In a nutshell, how does it work?
 
 When a student starts an exercise on DataCamp, an R session is started and the `pre_exercise_code` (PEC) is run. This is code that initializes the workspace such that students can start coding the essence of the topics treated instead of worrying about loading in data and packages.
@@ -24,6 +20,14 @@ When a student submits an answer, his code is executed and the output is shown i
 - The final state of the solution environment, after the solution code has been executed.
 
 For every exercise, an SCT should be provided, that is basically a chunk of code that is run line per line. You can use a wide range of `testwhat` functions that are useful in specific cases. These functions basically consist of supercharged unit tests that make assertions on the student's work. If these assertions fail, the submission is labelled as incorrect and an appropriate feedback message is generated. If all of the tests pass, the submission is labelled as correct, a positive feedback message (specified in `success_msg()`) is generated and the student can continue to the next exercise.
+
+# How to use it?
+
+Have a look at the examples in this wiki:
+
+- [Example 1: NormalExercise](https://github.com/datacamp/testwhat/wiki/Example-1:-NormalExercise)
+
+More examples will be added soon.
 
 # About this wiki
 
