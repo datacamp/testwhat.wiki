@@ -1,4 +1,6 @@
-![logo](https://s3.amazonaws.com/assets.datacamp.com/img/github/content-engineering-repos/avatar.png)
+<p align="center">
+<img src="https://s3.amazonaws.com/assets.datacamp.com/img/github/content-engineering-repos/avatar.png" width="150">
+</p>
 
 # What is testwhat?
 
