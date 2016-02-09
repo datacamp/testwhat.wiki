@@ -23,8 +23,9 @@ Tons of SCT examples are available from the [source files of the introduction to
 
 This wiki features some additional examples, with an explanation of the different functions that are used and why.
 
-- [Example 1: NormalExercise](https://github.com/datacamp/testwhat/wiki/Example-1:-NormalExercise)
-- [Example 2: NormalExercise](https://github.com/datacamp/testwhat/wiki/Example-2:-NormalExercise)
+- [**Example 1: NormalExercise**](https://github.com/datacamp/testwhat/wiki/Example-1:-NormalExercise)
+- [**Example 2: NormalExercise**](https://github.com/datacamp/testwhat/wiki/Example-2:-NormalExercise)
+- [**Example 3: NormalExercise**](https://github.com/datacamp/testwhat/wiki/Example-3:-NormalExercise)
 
 More examples will be added soon.
 
