@@ -26,6 +26,7 @@ This wiki features some additional examples, with an explanation of the differen
 - [**Example 1: NormalExercise**](https://github.com/datacamp/testwhat/wiki/Example-1:-NormalExercise)
 - [**Example 2: NormalExercise**](https://github.com/datacamp/testwhat/wiki/Example-2:-NormalExercise)
 - [**Example 3: NormalExercise**](https://github.com/datacamp/testwhat/wiki/Example-3:-NormalExercise)
+- [**Example 4: MultipleChoiceExercise**](https://github.com/datacamp/testwhat/wiki/Example-4:-MultipleChoiceExercise)
 
 More examples will be added soon.
 
