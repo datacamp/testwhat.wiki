@@ -19,7 +19,9 @@ For every exercise, an SCT should be provided, that is basically a chunk of code
 
 # How to use it?
 
-Have a look at the examples in this wiki:
+Tons of SCT examples are available from the [source files of the introduction to R course at GitHub](https://www.github.com/datacamp/courses-introduction-to-r). In the `chapterX.Rmd` files there, you can see the SCTs that have been written for the different exercises. 
+
+This wiki features some additional examples, with an explanation of the different functions that are used and why.
 
 - [Example 1: NormalExercise](https://github.com/datacamp/testwhat/wiki/Example-1:-NormalExercise)
 
