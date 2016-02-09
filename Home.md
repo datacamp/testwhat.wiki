@@ -2,13 +2,13 @@
 <img src="https://s3.amazonaws.com/assets.datacamp.com/img/github/content-engineering-repos/avatar.png" width="150">
 </p>
 
-# What is testwhat?
+# What's testwhat?
 
-A major part of DataCamp's interactive learning is centered around automated and meaningful feedback. When a student has submits an incorrect asnwer, the system tells the student what he or she is doing wrong. These so-called submission correctness tests, or SCTs, should guide the student towards the solution in a manner that is not too obvious but still helpful and informative. The design of good SCTs is challenging, but the [`testwhat` package](https://github.com/Data-Camp/testwhat) attempts to make this easier.
+A major part of DataCamp's interactive learning is centered around automated and meaningful feedback. When a student has submits an incorrect answer, the system tells the student what he or she is doing wrong. These so-called submission correctness tests, or SCTs, should guide the student towards the solution in a manner that is not too obvious but still helpful and informative. The design of good SCTs is challenging, but the [`testwhat` package](https://github.com/Data-Camp/testwhat) attempts to make this easier.
 
 The `testwhat` package is a wrapper around [Hadley Wickham's `testthat` package](https://github.com/Data-Camp/testthat), the de facto standard of unit testing in R. You can use `testwhat` to write your own unit tests, that test whether a student correctly solved an exercise. Next to that, `testwhat` provides a bunch of tests to test object definitions, function calls, function definitions, for loops, while loops, and many more.
 
-# In a nutshell, how does it work?
+# How does it work?
 
 When a student starts an exercise on DataCamp, an R session is started and the `pre_exercise_code` (PEC) is run. This is code that initializes the workspace such that students can start coding the essence of the topics treated instead of worrying about loading in data and packages.
 
@@ -31,4 +31,4 @@ More examples will be added soon.
 
 # About this wiki
 
-This documentation lists the current functionality available in `testwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to testwhat and this documentation are possible, [please let us know](mailto:support@datacamp.com)!
+This documentation lists the current functionality available in `testwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `testwhat` and this documentation are possible, [please let us know](mailto:support@datacamp.com)!
