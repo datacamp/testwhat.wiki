@@ -2,7 +2,7 @@
 <img src="https://s3.amazonaws.com/assets.datacamp.com/img/github/content-engineering-repos/avatar.png" width="150">
 </p>
 
-# What is `testwhat?
+# What is testwhat?
 
 A major part of DataCamp's interactive learning is centered around automated and meaningful feedback. When a student has submits an incorrect asnwer, the system tells the student what he or she is doing wrong. These so-called submission correctness tests, or SCTs, should guide the student towards the solution in a manner that is not too obvious but still helpful and informative. The design of good SCTs is challenging, but the [`testwhat` package](https://github.com/Data-Camp/testwhat) attempts to make this easier.
 
