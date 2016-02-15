@@ -32,4 +32,4 @@ More examples will be added soon.
 
 # About this wiki
 
-This documentation lists the current functionality available in `testwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `testwhat` and this documentation are possible, [please let us know](mailto:support@datacamp.com)!
+This documentation lists the current functionality available in `testwhat`, together with examples. Different use cases and subtleties are pointed out. For details concerning all functions, refer to the documentation. After reading through this documentation, writing SCTs yourself for DataCamp hopefully becomes a painless experience. If this is not the case and you think improvements to `testwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
