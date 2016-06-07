@@ -33,6 +33,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - Which output is generated: [test_output_contains()](https://github.com/datacamp/testwhat/wiki/test_output_contains)
 - Value of object in ending scope: [test_object()](https://github.com/datacamp/testwhat/wiki/test_object)
 - Usage of function: [test_function()](https://github.com/datacamp/testwhat/wiki/test_function)
+- No errors: [test_error()](https://github.com/datacamp/testwhat/test_error)
 
 **Logic-inducing functions**
 
