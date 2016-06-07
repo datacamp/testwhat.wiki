@@ -28,24 +28,24 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 
 **Basic functions**
 
-- Multiple choice exercises: [test_mc()](https://github.com/datacamp/pythonwhat/wiki/test_mc)
-- What student typed: [test_student_typed()](https://github.com/datacamp/pythonwhat/wiki/test_student_typed)
-- Which output is generated: [test_output_contains()](https://github.com/datacamp/pythonwhat/wiki/test_output_contains)
-- Value of object in ending scope: [test_object()](https://github.com/datacamp/pythonwhat/wiki/test_object)
-- Usage of function: [test_function()](https://github.com/datacamp/pythonwhat/wiki/test_function)
+- Multiple choice exercises: [test_mc()](https://github.com/datacamp/testwhat/wiki/test_mc)
+- What student typed: [test_student_typed()](https://github.com/datacamp/testwhat/wiki/test_student_typed)
+- Which output is generated: [test_output_contains()](https://github.com/datacamp/testwhat/wiki/test_output_contains)
+- Value of object in ending scope: [test_object()](https://github.com/datacamp/testwhat/wiki/test_object)
+- Usage of function: [test_function()](https://github.com/datacamp/testwhat/wiki/test_function)
 
 **Logic-inducing functions**
 
-- If some tests fail, do other tests to pinpoint the problem: [test_correct()](https://www.github.com/datacamp/pythonwhat/wiki/test_correct)
-- Specify several tests, only one of which should pass: [test_or()](https://www.github.com/datacamp/pythonwhat/wiki/test_or)
+- If some tests fail, do other tests to pinpoint the problem: [test_correct()](https://www.github.com/datacamp/testwhat/wiki/test_correct)
+- Specify several tests, only one of which should pass: [test_or()](https://www.github.com/datacamp/testwhat/wiki/test_or)
 
 **Advanced functions**
 
-- Value of data frame in ending scope: [test_data_frame()](https://github.com/datacamp/pythonwhat/wiki/test_data_frame)
-- If ... else ... constructs: [test_if_else()](https://github.com/datacamp/pythonwhat/wiki/test_if_else)
-- For loops: [test_for_loop()](https://github.com/datacamp/pythonwhat/wiki/test_for_loop)
-- While loops: [test_while_loop()](https://github.com/datacamp/pythonwhat/wiki/test_while_loop)
-- Test user-defined functions: [test_function_definition()](https://github.com/datacamp/pythonwhat/wiki/test_function_definition)
+- Value of data frame in ending scope: [test_data_frame()](https://github.com/datacamp/testwhat/wiki/test_data_frame)
+- If ... else ... constructs: [test_if_else()](https://github.com/datacamp/testwhat/wiki/test_if_else)
+- For loops: [test_for_loop()](https://github.com/datacamp/testwhat/wiki/test_for_loop)
+- While loops: [test_while_loop()](https://github.com/datacamp/testwhat/wiki/test_while_loop)
+- Test user-defined functions: [test_function_definition()](https://github.com/datacamp/testwhat/wiki/test_function_definition)
 
 All these functions are also documented inside the `testwhat` source code itself. Follow the instructions in the [README](https://github.com/datacamp/testwhat) to install and load the package. Next, you can use `?function_name` to read through its documentation.
 
