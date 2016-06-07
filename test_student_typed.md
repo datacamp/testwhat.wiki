@@ -1,0 +1,1 @@
+More information on `test_student_typed()` will be added soon.
