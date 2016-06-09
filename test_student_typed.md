@@ -22,7 +22,7 @@ Suppose you want to check whether a student coded the following solution correct
     x > y + z
     ```
 
-The student can solve this in many ways: `x > y + z`, `x > z + y`, `y + z < x` and `z + y < x` should all be accepted. We can thus write the following SCT. In `strings` we specify a vector with all options. `fixed` can remain the default because we don't want to use regular expressions. `times = 1` is also fine, because we don't want multiple matches. Finally, we chose to override the `not_typed_msg` to give a custom message if the student didn't type what we expected.
+The student can solve this in many ways: `x > y + z`, `x > z + y`, `y + z < x` and `z + y < x` should all be accepted. You can thus write the following SCT. In `strings` you specify a vector with all options. `fixed` can remain the default because you don't want to use regular expressions. `times = 1` is also fine, because we don't want multiple matches. Finally, you can chose to override the `not_typed_msg` to give a custom message if the student didn't type what you expected.
 
     *** =sct
     ```{python}
@@ -51,7 +51,7 @@ The SCT could look as follows:
 		                   not_typed_msg = "Have you correctly written the sentence `R is Rsome!`?")
 		```
 
-This time, we set `fixed = FALSE`, enabling us to use a regular expression to match the student's submission. All of the following student submission would be accepted by this `testwhat` function call:
+This time, you set `fixed = FALSE`, enabling you to use a regular expression to match the student's submission. All of the following student submission would be accepted by this `testwhat` function call:
 
 - `"R is Rsome!"`
 - `"R is Rsome"`
@@ -63,5 +63,9 @@ This time, we set `fixed = FALSE`, enabling us to use a regular expression to ma
 - `"r is rsome"`
 
 In this case, the regular expression is way better than specifying all of these options in a vector that you pass to `strings`, which is tedious and error-prone.
+
+### More info
+
+[Click here to learn more about regular expression in R](https://stat.ethz.ch/R-manual/R-devel/library/base/html/regex.html).
 
 
