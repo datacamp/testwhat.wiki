@@ -28,4 +28,4 @@ The regex allows you to allow both `my` and `My`, and to allow any name, as long
 
 ### More info
 
-[Click here to learn more about regular expression in R](https://stat.ethz.ch/R-manual/R-devel/library/base/html/regex.html).
+[Click here to learn more about regular expressions in R](https://stat.ethz.ch/R-manual/R-devel/library/base/html/regex.html).
