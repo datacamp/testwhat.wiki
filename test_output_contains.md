@@ -1,7 +1,7 @@
 
     test_output_contains(expr,
                          times = 1,
-										     incorrect_msg = NULL)
+                         incorrect_msg = NULL)
 
 `test_output_contains()` executes the `expr` - an R expression as a string that you specify - and records the output it generates. Next, it tries to match this output to the output that the student generated with his or her submission. With `times` you can specify how often this match should occur, and with `incorrect_msg` you can override the automatically generated message in case the test failed.
 
