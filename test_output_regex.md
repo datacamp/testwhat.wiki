@@ -22,6 +22,7 @@ To allow for different names here, you can use the following SCT:
     ```{r}
     test_output_regex("[M|m]y name is [a-zA-Z]+?",
                       incorrect_msg = "Have you printed out your name?")
+    success_msg("Nice job!")
     ```
 
 The regex allows you to allow both `my` and `My`, and to allow any name, as long as its first character is a letter and there's at least one such character.

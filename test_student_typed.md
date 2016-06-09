@@ -49,6 +49,7 @@ The SCT could look as follows:
 		test_student_typed("^\"[r|R] is [r|R]some!?\"$",
 											 fixed = FALSE,
 		                   not_typed_msg = "Have you correctly written the sentence `R is Rsome!`?")
+    success_msg("Nice job!")
 		```
 
 This time, you set `fixed = FALSE`, enabling you to use a regular expression to match the student's submission. All of the following student submission would be accepted by this `testwhat` function call:
