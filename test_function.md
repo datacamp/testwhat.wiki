@@ -23,7 +23,7 @@ Suppose you want the student to call the `round()` function on `pi` (a value tha
     round(pi, 3)
     ```
 
-The following SCT tests whether the `round()` function is used correclty:
+The following SCT tests whether the `round()` function is used correctly:
 
     *** =sct
     ```{r}
@@ -31,7 +31,7 @@ The following SCT tests whether the `round()` function is used correclty:
     success_msg("Nice job!")
     ```
 
-To find out which arguments you have to specify in `args`, you can use `args(round)`. This will show that the names of the arguments of the `round()` function are `x` and `digits`. When a student submits his code and SCT is executed, `test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests whether `round()` is used with the `x` arugment equal to `pi` and the second argument equal to `3`. `test_function()` figures out the values of these arguments from the solution code and the solution environment that corresponds with it. The above SCT would accept all of the following submissions:
+To find out which arguments you have to specify in `args`, you can use `args(round)`. This will show that the names of the arguments of the `round()` function are `x` and `digits`. When a student submits his code and SCT is executed, `test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests whether `round()` is used with the `x` argument equal to `pi` and the second argument equal to `3`. `test_function()` figures out the values of these arguments from the solution code and the solution environment that corresponds with it. The above SCT would accept all of the following submissions:
 
 - `round(pi, 3)`
 - `round(pi, digits = 3)`
@@ -59,7 +59,7 @@ Have a look at the same SCT as above, but this time with custom messages:
     test_fucntion("round", args = c("x", "digits"),
                   not_called_msg = "Have you used `round()` to round `pi`?",
                   args_not_specified = "Have you specified both the number to round and to how many digits this number should be rounded?",
-                  incorrect_msg = c("Have you correclty specified that `round()` should round `pi`?",
+                  incorrect_msg = c("Have you correctly specified that `round()` should round `pi`?",
                                     "Have you correctly set the `digits` argument to 3?"))
     success("Nice job!")
     ```
@@ -77,7 +77,7 @@ If you change the SCT as follows (which in this example is not a good idea!):
     success("Nice job!")
     ```
 
-not all of the student submissions listed above would be accepted, because now `pi` is checked literally, as the name `pi`, not as the number `3.1415...`. This means that `round(digits = 5 - 2, pi^2/pi)` wouldn't be acepted anymore. Using `eval = FALSE` becomes interesting when you're working with huge datasets and don't want to compare their values exhaustively, or when you're dealing with objects that depend on random elements, and thus can be different in student and solution environment.
+not all of the student submissions listed above would be accepted, because now `pi` is checked literally, as the name `pi`, not as the number `3.1415...`. This means that `round(digits = 5 - 2, pi^2/pi)` wouldn't be accepted anymore. Using `eval = FALSE` becomes interesting when you're working with huge datasets and don't want to compare their values exhaustively, or when you're dealing with objects that depend on random elements, and thus can be different in student and solution environment.
 
 ### Example 2
 

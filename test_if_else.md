@@ -34,7 +34,7 @@ Suppose an exercise asks the student to write an if-else statement that checks w
     success_msg("Great job!")
 	```
 
-The `test_if_else()` function parses the if-else statement, and sees if it corresponds with the if-else statement code dup in the solution. 
+The `test_if_else()` function parses the if-else statement, and sees if it structure corresponds with the if-else statement that is found in the solution: for example, if there's an else statement in the solution, there should also be one in the student's submission.
 
 Next, it chops up the if-else statement into its composing parts: the if condition, the if expression and the else expression. For each of these parts, you can specify a sub-SCT, that is run on this small element of the student's submission. For example, in the tests you specify in the `if_expr_test` part, `testwhat` only considers the code that was found in the expression part of the `if` test. In the case of the solution shown above, that corresponds to `print("x is TRUE!")`. `test_function("print", "x")`, the sub-SCT that's specified for this part, thus only checks whether `print()` was called inside this part of the submission. The same thing holds for `if_cond_test` and `else_expr_test`.
 
