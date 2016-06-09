@@ -17,7 +17,7 @@ Suppose you want the student to print out the fourth row of the `mtcars` data fr
 		mtcars[4, ]
 		```
 
-To test whether the student correctly printed out this data, we can use the following SCT:
+To test whether the student correctly printed out this data, you can use the following SCT:
 
 		*** =sct
 		```{r}
@@ -25,7 +25,7 @@ To test whether the student correctly printed out this data, we can use the foll
 		                     incorrect_msg = "Have you used `[4, ]` to print out the fourth row of `mtcars`?")
 		```
 
-We simply pass the expression that would generate the correct printout as an expression, and `test_output_contains()` takes care of the rest. We also used a custom `incorrect_msg` to give meaningful feedback to the student.
+You simply pass the expression that would generate the correct printout as an expression, and `test_output_contains()` takes care of the rest. You can also use a custom `incorrect_msg` to give meaningful feedback to the student.
 
 ### Caution
 
