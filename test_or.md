@@ -5,10 +5,10 @@ This function simply tests whether one of the sub-SCTs you specify inside it pas
 
 Suppose you want to check whether people correctly printed out any integer between 3 and 7. A solution could be:
 
-	*** =solution
-	```{r}
-	print(4)
-	```
+    *** =solution
+    ```{r}
+    print(4)
+    ```
 
 To test this in a robust way, you could use `test_output_regex()` with a suitable regular expression that covers everything, or you can use `test_or` with three separate `test_output_contains()` functions.
 
