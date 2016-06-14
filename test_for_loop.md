@@ -4,7 +4,7 @@
                   expr_test = NULL, 
                   not_found_msg = NULL)
 
-As the name suggests, you can use `test_for_loop()` to test if a for loop was properly coded. Similar to how `test_if_else()` and `test_while_loop()` works, `test_for_loop()` parses the for loop in the student's submission and breaks it up into its composing parts. Next, it compares these parts with the corresponding parts in the for loop of the solution code. It does this through sub-SCTs that you specify in `cond_test` and `expr_test`.
+As the name suggests, you can use `test_for_loop()` to test if a for loop was properly coded. Similar to how `test_if_else()` and `test_while_loop()` works, `test_for_loop()` parses the for loop in the student's submission and breaks it up into its composing parts. Next, it also parses the for loop in the solution solution, and compares the parts between student submission and solution. It does this through sub-SCTs that you specify in `cond_test` and `expr_test`.
 
 ### Example 1
 
