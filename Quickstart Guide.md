@@ -1,3 +1,5 @@
+## Quickstart Guide
+
 To start teaching on DataCamp, you should go to https://www.datacamp.com/teach. With the [Getting Started documentation there](https://www.datacamp.com/teach/documentation#tab_getting_started) you'll be up and running in no time.
 
 Basically, you have to log in to DataCamp, link your account to GitHub, and then create a new GitHub repository. The DataCamp Teach application uses GitHub to host your course files; whenever you make a change to the course files in the GitHub repository, the corresponding DataCamp course is updated for you.

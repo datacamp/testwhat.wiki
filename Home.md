@@ -48,6 +48,11 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - While loops: [test_while_loop()](https://github.com/datacamp/testwhat/wiki/test_while_loop)
 - Test user-defined functions: [test_function_definition()](https://github.com/datacamp/testwhat/wiki/test_function_definition)
 
+**Advanced topics**
+
+- [Randomness](https://github.com/datacamp/testwhat/wiki/Randomness)
+- [allow_solution_error()](https://github.com/datacamp/testwhat/wiki/allow_solution_error)
+
 All these functions are also documented inside the `testwhat` source code itself. Follow the instructions in the [README](https://github.com/datacamp/testwhat) to install and load the package. Next, you can use `?function_name` to read through its documentation.
 
 For more full examples of SCTs for R exercises on DataCamp, check out the [source files of the introduction to R course](http://www.github.com/datacamp/courses-intro-to-r). In the chapter files there, you can can see the SCTs that have been written for several exercises.
