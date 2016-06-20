@@ -36,7 +36,7 @@
 
 [**test_function_definition**](https://github.com/datacamp/testwhat/wiki/test_function_definition)
 
-**
+***
 
 [**Randomness**](https://github.com/datacamp/testwhat/wiki/Randomness)
 
