@@ -23,7 +23,7 @@ On exercise startup, the backend will run the solution code after running the PE
 
 	*** =pre_exercise_code
 	```{r}
-	custom_seed()
+	custom_seed(1234)
 	```
 
 **In general, using `set.seed()` and `custom_seed()` in your exercises is not necessary to ensure correspondence between your student and solution environment: the backend takes care of this for you. These functions are only necessary if you want to manually set a seed for either the pre exercise code or the student/solution code**
