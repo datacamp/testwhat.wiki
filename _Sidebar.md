@@ -14,6 +14,8 @@
 
 [**test_object**](https://github.com/datacamp/testwhat/wiki/test_object)
 
+[**test_predefined_objects**](https://github.com/datacamp/testwhat/wiki/test_predefined_objects)
+
 [**test_function**](https://github.com/datacamp/testwhat/wiki/test_function)
 
 [**test_operator**](https://github.com/datacamp/testwhat/wiki/test_operator)
