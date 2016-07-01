@@ -34,6 +34,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 - Value of object in ending scope: [test_object()](https://github.com/datacamp/testwhat/wiki/test_object)
 - Check if objects haven't changed: [test_predefined_objects()](https://github.com/datacamp/testwhat/wiki/test_predefined_objects)
 - Usage of function: [test_function()](https://github.com/datacamp/testwhat/wiki/test_function)
+- Result of function: [test_function_result()](https://github.com/datacamp/testwhat/wiki/test_function_result)
 - Usage of operators: [test_operator()](https://github.com/datacamp/testwhat/wiki/test_operator)
 - No errors: [test_error()](https://github.com/datacamp/testwhat/test_error)
 

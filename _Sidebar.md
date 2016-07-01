@@ -18,6 +18,8 @@
 
 [**test_function**](https://github.com/datacamp/testwhat/wiki/test_function)
 
+[**test_function_result**](https://github.com/datacamp/testwhat/wiki/test_function_result)
+
 [**test_operator**](https://github.com/datacamp/testwhat/wiki/test_operator)
 
 [**test_error**](https://github.com/datacamp/testwhat/wiki/test_error)
