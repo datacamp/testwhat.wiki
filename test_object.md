@@ -37,7 +37,7 @@ How the object `x` came about does not matter: only the end result, the actual c
 
 `eval = TRUE` by default; if you set it to `FALSE`, only the existence of the object `x` will be checked; its content will not be compared to the object `x` that's in the solution environment.
 
-### Example 2
+### Example 2: `eq_condition`
 
 The argument `eq_condition` becomes important when working with data structures that can contain names, such as vectors and lists. Suppose you have the following solution:
 
@@ -62,4 +62,20 @@ To test this list, you can use:
 it will also be accepted. If you set `eq_condition = "equal"`, the data structure's attributes, such as its names, are also checked. If you use `test_object("l", eq_condition = "equal")` the student submission above will not be accepted.
 
 Finally, like with every SCT function, you can return custom feedback using `undefined_msg` and `incorrect_msg`. The former controls the message in case the object was not defined, the latter controls the message if the object was defined but not correct when comparing to the same object in the solution environment.
+
+### Example 3: Automated feedback messages
+
+Just like for `test_function()`, the automatic messages that are generated when the student makes mistakes of different kinds is continuously improved to be as insightful as possible. For example, when the solution expects:
+
+```
+x = 123
+```
+
+but the student submits:
+
+```
+x = "123"
+```
+
+An SCT that contains `test_function("print", args = "x")` will mention: "`x` is a character string, while it should be a number.". When comparing character strings between student and solution, this comparison goes further, hinting about potential incorrect capitalization, incorrect spacing, incorrect punctuation or possible typos.
 
