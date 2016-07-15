@@ -79,7 +79,7 @@ If you change the SCT as follows (which in this example is not a good idea!):
 
 not all of the student submissions listed above would be accepted, because now `pi` is checked literally, as the name `pi`, not as the number `3.1415...`. This means that `round(digits = 5 - 2, pi^2/pi)` wouldn't be accepted anymore. Using `eval = FALSE` becomes interesting when you're working with huge datasets and don't want to compare their values exhaustively, or when you're dealing with objects that depend on random elements, and thus can be different in student and solution environment.
 
-### Example 2
+### Example 2: Multiple function calls
 
 `index`, which is 1 by default, becomes important when there are several calls of the same function. Suppose that your exercise requires the student to call the `round()` function twice: once on `pi` and once on `exp(1)`, Euler's number. A possible solution could be the following:
 
@@ -112,5 +112,20 @@ This means that all of the following student submissions would be accepted:
 
 Of course, you can also specify all other arguments to customize your test, such as `eval`, `args`, `not_called_msg` and `incorrect_msg`.
 
+### Example 3: Advanced Automatic Feedback
+
+The automatic messages that are generated when the student makes mistakes of different kinds is continuously improved to be as insightful as possible. For example, when the solution expects:
+
+```
+print(1.1234)
+```
+
+but the student submits:
+
+```
+print("1.1234")
+```
+
+An SCT that contains `test_function("print", args = "x")` will generate the message: "Have you correctly specified the argument `x` inside `print()`? You specified a character string, while it should be a number.". When comparing character strings between student and solution, this comparison goes further, hinting about potential incorrect capitalization, incorrect spacing, incorrect punctuation or possible typos.
 
 
