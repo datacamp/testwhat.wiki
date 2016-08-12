@@ -1,17 +1,16 @@
 
-    test_function(name, 
-                  args = NULL, index = 1, 
-                  ignore = NULL, allow_extra = TRUE, eval = TRUE, 
-                  eq_condition = "equivalent", 
-                  not_called_msg = NULL, 
-                  args_not_specified_msg = NULL, 
-                  incorrect_msg = NULL) 
+    test_function(name,
+                  args = NULL, index = 1,
+                  eval = TRUE,
+                  eq_condition = "equivalent",
+                  not_called_msg = NULL,
+                  args_not_specified_msg = NULL,
+                  incorrect_msg = NULL)
 
 `test_function()` is probably the most comprehensive function of the entire `testwhat` package. In short, it allows you to test whether students correctly called particular functions, with the correct arguments and whether these arguments are correct. To assess all of these aspects, `test_function()` goes through the solution code to see which functions were called there and how, and also checks the solution environment to see what the value of the parameters is. This makes the comparison of function calls concise yet robust.
 
 `name` should be the name of the function in quotes. `args` should be a vector of the function's arguments that you want to test. `index` becomes important if there are multiple calls of the same function that you want to test. `eval` controls whether or not to check the actual contents of the parameters that you pass or just their names. `eq_condition` specifies how to compare the parameters that you pass, similar to how `test_object()` uses this argument to compare objects. Finally, the `*_msg` arguments allow you to override the messages for different types of failures.
 
-With `ignore` and `allow_extra` you can specify which arguments to ignore and allow when comparing student and solution code. For more information on this more advanced use, have a look at the in-package documentation.
 
 ### Example 1
 
@@ -72,7 +71,7 @@ If you change the SCT as follows (which in this example is not a good idea!):
 
     *** =sct
     ```{r}
-    test_function("round", args = c("x", "digits"), 
+    test_function("round", args = c("x", "digits"),
                   eval = c(FALSE, TRUE))
     success("Nice job!")
     ```
@@ -101,7 +100,7 @@ To test both these function calls, you'll need the following SCT:
     success_msg("Two in a row, great!")
     ```
 
-The first `test_function()` call, where `index = 1`, checks the solution code for the first function call of `round()`, finds it - `round(pi, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function()`. As soon as a function call is found in the student code that passes all tests, `testwhat` heads over to the second `test_function()` call, where `index = 2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function()` calls to pass. 
+The first `test_function()` call, where `index = 1`, checks the solution code for the first function call of `round()`, finds it - `round(pi, 3)` - and then goes to look through the student code to find a function call of `round()` that matches the arguments. It is perfectly possible that there are 5 function calls of `round()` in the student's submission, and that only the fourth call matches the requirements for `test_function()`. As soon as a function call is found in the student code that passes all tests, `testwhat` heads over to the second `test_function()` call, where `index = 2`. The same thing happens: the second call of `round()` is found from the solution code, and a match is sought for in the student code. This time, however, the function call that was matched before is now 'blacklisted'; it is not possible that the same function call in the student code causes both `test_function()` calls to pass.
 
 This means that all of the following student submissions would be accepted:
 
