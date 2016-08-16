@@ -1,8 +1,11 @@
 
     test_output_regex(pattern,
                       fixed = FALSE,
-                      times = 1, 
+                      times = 1,
                       incorrect_msg = NULL)
+
+
+** NOTE: this function will no longer be available in the future to keep consistency! **
 
 `test_output_regex()` enables you to check for patterns or literal matches in the output the student generated with his or her submission. Where `test_output_contains()` executes the `expr` argument you pass it and then tries to match it to the student's output, the `test_output_regex()` function doesn't perform any execution: it simply looks for matches for the `pattern` you specify. With `fixed` you can control whether the match should be literal (no regex). With `times` you can specify how often a match should be found. As usual, you can use `incorrect_msg` to override the automatically generated feedback message in case of a failure.
 
