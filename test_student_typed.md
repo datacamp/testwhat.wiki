@@ -26,7 +26,7 @@ The student can solve this in many ways: `x > y + z`, `x > z + y`, `y + z < x` a
 
     *** =sct
     ```{python}
-    test_student_typed(c("x > y + z", "x > z + y", 
+    test_student_typed(c("x > y + z", "x > z + y",
                          "y + z < x", "z + y < x"),
                        not_typed_msg = "Have you correctly used a relational operator to code the answer? You can use `x > ___ + ___`, can you fill in the gaps?")
     success_msg("Great job!")

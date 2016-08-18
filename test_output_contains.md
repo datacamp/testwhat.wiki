@@ -7,6 +7,8 @@
 
 **`test_output_contains()` is used very often, typically to check if the student correctly printed out a variable, whatever its class**. It is also pretty robust to different solutions: how people end up printing the variable doesn't matter, as long as the output contains the correct info it's all good.
 
+**WATCH OUT:** `test_output_contains()` is only appropriate to test _textual output_, so actual printouts to the console. It will not work to test function calls that do not generate any output, or that generate plot output. Using, for example, `test_output_contains("hist(mtcars$mpg)")` to test whether a student correctly created a histogram of the `mpg` column of `mtcars` makes no sense: the `hist()` function does not generate textual output that can be captured with `capture.output()`.
+
 ### Example 1
 
 Suppose you want the student to print out the fourth row of the `mtcars` data frame. The solution would look as follows:
@@ -30,6 +32,6 @@ You simply pass the expression that would generate the correct printout as an ex
 
 ### Caution
 
-You have to make sure that the expression you pass to `test_output_contains()` can be executed without issues. If an error occurs when `test_output_contains` executes `expr`, a backend error will be generated. 
+You have to make sure that the expression you pass to `test_output_contains()` can be executed without issues. If an error occurs when `test_output_contains` executes `expr`, a backend error will be generated.
 
 Say you want the student to print out an object `x` that he or she had to create themselves. In this case, you have to make sure that `x` exists and is correct (with `test_object()`) before you use `test_output_contains("x")` to check if it was correctly printed out.
