@@ -115,16 +115,91 @@ Of course, you can also specify all other arguments to customize your test, such
 
 The automatic messages that are generated when the student makes mistakes of different kinds is continuously improved to be as insightful as possible. For example, when the solution expects:
 
-```
+```R
 print(1.1234)
 ```
 
 but the student submits:
 
-```
+```R
 print("1.1234")
 ```
 
 An SCT that contains `test_function("print", args = "x")` will generate the message: "Have you correctly specified the argument `x` inside `print()`? You specified a character string, while it should be a number.". When comparing character strings between student and solution, this comparison goes further, hinting about potential incorrect capitalization, incorrect spacing, incorrect punctuation or possible typos.
 
+### Example 4: `...` argument
+
+Behind the scenes `test_function()` uses the `match.call()` function, to match the arguments to the function parameters. As an example, all of these different but equivalent ways to call the `mean()` function:
+
+```R
+mean(x = 1:3, na.rm = TRUE)
+mean(1:3, na.rm = TRUE)
+mean(na.rm = TRUE, x = 1:3)
+mean(na.rm = TRUE, 1:3)
+```
+
+Are converted into a standardized form by `match.call`:
+
+```R
+mean(x = 1:3, na.rm = TRUE)
+```
+
+That way, it's easy to tell how each argument was specified.
+
+However, in R, there's the so-called ellipsis argument to pass arguments in a very free form, without having to list them in the function signature explicitly. They are typically used in an S3 context, where the arguments are dispatched to 'lower level S3 functions'. `match.call()` cannot handle the ellipsis argument in a straightforward way.
+
+In terms of argument matching in general, 4 things can happen:
+
+1. `match.call()` perfectly works, and every argument you pass is matched to an argument name, without any ellipsis problems.
+
+2. `test_function()` figures out that you wanted to test an S3 function (`predict()` is a great example, it has a bunch of class-specific implementation). Based on the class of the first argument, it figures out the 'more detailed', class-specific implementation and tries to match the arguments to the signature of this more detailed function. NOTE: it is still possible that this signature features the `...` arguments, so the points below apply as well for this case.
+
+3. The function call that `match.call()` has to standardize contains arguments that are matched to the ellipsis, but these arguments are named explicitly, for example the the `main` argument in `plot(mtcars$wt, mtcars$hp, main = 'mtcars plot')`. In this case, `match.call()` will match `mtcars$wt` to `x`, `mtcars$hp` to `y` and `'mtcars plot'` to `main`, just like for regular arguments.
+
+4. The function call that `match.call()` has to standardize contains arguments that are matched to the ellipsis, but these arguments are not explicitly named. In this case, all 'unnamed arguments' are merged together in a list under the argument name `...`.
+
+Things become tricky if case 4 occurs: if a student specifies multiple arguments without naming them, and you want to check these arguments, you'll need to use `"..."` inside your `args` function. However, be aware that this `"..."` part can represent a number of arguments that the student specified.
+
+As an example, suppose you want to the student the calculate the sum of 1, 2, 3, 4, and `NA`. `sum()` supports the following approach:
+
+    *** =solution
+    ```{r}
+    sum(1, 2, 3, 4, NA, na.rm = TRUE)
+    ```
+
+To test this:
+
+    *** =sct
+    ```{r}
+    test_function('sum', args = c('...', 'na.rm'))
+    ```
+
+All of the following submissions will pass:
+
+    - `sum(1, 2, 3, 4, NA, na.rm = TRUE)`
+    - `sum(1, 1+1, 1+2, 1+3, NA, na.rm = TRUE)`
+    - `sum(na.rm = TRUE, 1, 1+1, 1+2, 1+3, NA)`
+
+However, none of the following submissions will pass (as you see, order is important):
+
+    - `sum(1, 2, 3, 4, NA, na.rm = FALSE)`
+    - `sum(1, 2, 3, NA, na.rm = TRUE)`
+    - `sum(1, 2, 4, 3, NA, na.rm = TRUE)`
+
+If the arguments that are matched to `...` are not correct, `test_function()` will automatically generate the message"
+
+    Check your call of `sum()`. Did you correctly specify the arguments that are matched to `...`?
+
+In this example of using the `sum()` function, using only `test_function()` is a bad idea to start with. You also want to allow the student to use:
+
+```R
+sum(c(1, 2, 3, 4, NA), na.rm = TRUE)
+```
+
+which is perfectly valid as well. That's why the following SCT would be more appropriate:
+
+    *** =sct
+    ```{r}
+    test_output_contains("10", incorrect_msg = "Did you correctly print out the sum?")
+    ```
 

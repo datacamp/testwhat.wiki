@@ -1,7 +1,7 @@
 
-	test_error()
+	test_error(incorrect_msg = NULL)
 
-When student submit their code, it's possible that there's a runtime error. Maybe he or she didn't create a variable or misspelled a function name. `test_error()` allows you to check the result of executing the student's code: if there's an error in there, `test_error()` will fail and present a message to the student with the error message. In addition, it will also highlight the line on which the error was made.
+When student submit their code, it's possible that there's a runtime error. Maybe he or she didn't create a variable or misspelled a function name. `test_error()` allows you to check the result of executing the student's code: if there's an error in there, `test_error()` will fail and present a message to the student with the error message. In addition, it will also highlight the line on which the error was made. If you choose to specify `incorrect_msg`, the message will be **appended** to the automatically generated messages. This is non-standard behavior, but we always want to show the actual error the user got in the first place.
 
 Typically you place `test_error()` right before the `success_msg()` so that you only check for errors after other tests passed. If you put `test_error()` at the top of the SCT, every submission that contains an error will fail at the first line of the SCT, hence not making the feedback very informative. `test_error()` simply takes the error R generated (which is typically not very helpful), while other SCT functions can tell you which object wasn't correctly created, which function wasn't correctly called, etc.
 
