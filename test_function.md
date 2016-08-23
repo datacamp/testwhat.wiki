@@ -192,7 +192,7 @@ If the arguments that are matched to `...` are not correct, `test_function()` wi
 
     Check your call of `sum()`. Did you correctly specify the arguments that are matched to `...`?
 
-In this example of using the `sum()` function, using only `test_function()` is a bad idea to start with. You also want to allow the student to use:
+In this example of using the `sum()` function, using `test_function()` is a bad idea to start with. You also want to allow the student to use:
 
 ```R
 sum(c(1, 2, 3, 4, NA), na.rm = TRUE)
