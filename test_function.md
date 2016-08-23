@@ -65,7 +65,13 @@ Have a look at the same SCT as above, but this time with custom messages:
 
 #### `eval`
 
-With `eval`, you can control whether or not to check the values of the parameters that are passed to the function's arguments. If `eval = FALSE`, the actual names of the parameters are compared, not the value underlying them. `eval` can also be a logical vector, specifying for each argument whether its parameter should be evaluated or not.
+With `eval`, you can control how parameters are checked:
+
+- If `eval = NA`, the arguments are not checked; it's only checked whether the argument was specified.
+- If `eval = FALSE`, the expressions of the parameters are compared as strings, not the value that results from evaluating the expression.
+- If `eval = TRUE`, which is the default, the expressions that are used to set the arguments are evaluated and their results compared.
+
+`eval` can also be a logical vector, specifying for each argument specifically how to compare it to the solution.
 
 If you change the SCT as follows (which in this example is not a good idea!):
 
@@ -76,7 +82,7 @@ If you change the SCT as follows (which in this example is not a good idea!):
     success("Nice job!")
     ```
 
-not all of the student submissions listed above would be accepted, because now `pi` is checked literally, as the name `pi`, not as the number `3.1415...`. This means that `round(digits = 5 - 2, pi^2/pi)` wouldn't be accepted anymore. Using `eval = FALSE` becomes interesting when you're working with huge datasets and don't want to compare their values exhaustively, or when you're dealing with objects that depend on random elements, and thus can be different in student and solution environment.
+not all of the student submissions listed above would be accepted, because now `pi` is checked literally, as the string `"pi"`, not as the number `3.1415...`. This means that `round(digits = 5 - 2, pi^2/pi)` wouldn't be accepted anymore. Using `eval = FALSE` becomes interesting when you're working with huge datasets and don't want to compare their values exhaustively, or for objects for which the equality operator is not standard, such as SQL connections.
 
 ### Example 2: Multiple function calls
 
