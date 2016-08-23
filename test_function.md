@@ -129,19 +129,21 @@ An SCT that contains `test_function("print", args = "x")` will generate the mess
 
 ### Example 4: `...` argument
 
-Behind the scenes `test_function()` uses the `match.call()` function, to match the arguments to the function parameters. As an example, all of these different but equivalent ways to call the `mean()` function:
+Behind the scenes `test_function()` uses the `match.call()` function, to match the arguments to the function parameters. As an example, all of these different but equivalent ways to call the `grepl()` function:
 
 ```R
-mean(x = 1:3, na.rm = TRUE)
-mean(1:3, na.rm = TRUE)
-mean(na.rm = TRUE, x = 1:3)
-mean(na.rm = TRUE, 1:3)
+grepl(pattern = "a{2}", x = "aabb")
+grepl(pat = "a{2}", x = "aabb")
+grepl("a{2}", x = "aabb")
+grepl("a{2}", "aabb")
+grepl(x = "aabb", pattern = "a{2}")
+grepl(x = "aabb", "a{2}")
 ```
 
 Are converted into a standardized form by `match.call`:
 
 ```R
-mean(x = 1:3, na.rm = TRUE)
+grepl(pattern = "a{2}", x = "aabb")
 ```
 
 That way, it's easy to tell how each argument was specified.
@@ -176,15 +178,15 @@ To test this:
 
 All of the following submissions will pass:
 
-    - `sum(1, 2, 3, 4, NA, na.rm = TRUE)`
-    - `sum(1, 1+1, 1+2, 1+3, NA, na.rm = TRUE)`
-    - `sum(na.rm = TRUE, 1, 1+1, 1+2, 1+3, NA)`
+- `sum(1, 2, 3, 4, NA, na.rm = TRUE)`
+- `sum(1, 1+1, 1+2, 1+3, NA, na.rm = TRUE)`
+- `sum(na.rm = TRUE, 1, 1+1, 1+2, 1+3, NA)`
 
 However, none of the following submissions will pass (as you see, order is important):
 
-    - `sum(1, 2, 3, 4, NA, na.rm = FALSE)`
-    - `sum(1, 2, 3, NA, na.rm = TRUE)`
-    - `sum(1, 2, 4, 3, NA, na.rm = TRUE)`
+- `sum(1, 2, 3, 4, NA, na.rm = FALSE)`
+- `sum(1, 2, 3, NA, na.rm = TRUE)`
+- `sum(1, 2, 4, 3, NA, na.rm = TRUE)`
 
 If the arguments that are matched to `...` are not correct, `test_function()` will automatically generate the message"
 
