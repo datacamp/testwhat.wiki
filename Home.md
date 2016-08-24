@@ -44,9 +44,9 @@ ex() %>%
   check_equal(incorrect_msg = "Have you correctly specified the argument `x`?")
 ```
 
-As you can see, this second, more 'granular' version is more verbose, but it is also very explicit about what you're testing and what the feedback should be for every test. Every `check_*()` tests a single thing.
+As you can see, this second, more 'granular' version is more verbose, but it is also very explicit about what you're testing and what the feedback should be for every test. Every `check_*()` tests a single thing. Also, because of the granularity and the underlying architecture, it's easier to write complex SCTs for which no `test_*()` functions exist.
 
-The architecture consists of building 'exercise states', containing all the resources listed in the previous section. This state can be decorated with more details, such as function calls, expressions, sub-states (for testing control structures) etc.
+The architecture consists of building 'exercise states', containing all the resources listed in [the previous section](https://www.github.com/datacamp/testwhat/wiki#how-does-it-work). This state can be decorated with more details, such as function calls, expressions, sub-states (for testing control structures) etc.
 
 # Overview
 
@@ -54,7 +54,7 @@ To get started, make sure to check out the [Quickstart Guide](https://www.github
 
 This wiki also goes over every test function that `testwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
 
-_NOTE_: at the end of each article, you will find some examples of the tests in a 'granular' version, using `check_*()` functions, as explained [above](https://github.com/datacamp/testwhat/wiki#Behind_the_scenes).
+_NOTE_: at the end of each article, you will find some examples of the tests in a 'granular' version, using `check_*()` functions, as explained [above](https://github.com/datacamp/testwhat/wiki#behind-the-scenes).
 
 **Basic functions**
 
