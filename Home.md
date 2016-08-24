@@ -22,9 +22,39 @@ If, during execution of the SCT, a test function notices a mistake, an appropria
 
 If all test functions pass, a success message is presented to the student. `testwhat` has some messages in store from which it can choose randomly, but you can override this with the `success_msg()` function.
 
+## Behind the scenes
+
+`testwhat` features a bunch of functions to test a user's submission in different ways. Some of these functions have a lot in common. There is `test_function()` and `test_function_result()` for example; the first checks if a function was called with the correct arguments, while the second one checks whether the result of calling the function again is correct. Both these functions first have to check whether the function that's being tested is called in the first place.
+
+To reduce code duplication, the underlying implementation has recently been updated to use a bunch of `check_*()` functions. You can think of these `check_*()` functions as more atomic tests. As an example, the following call:
+
+```R
+test_function("mean", args = "x",
+              not_called_msg = "Make sure to call `mean()`",
+              args_not_specified_msg = "Have you specified the argument `x`?",
+              incorrect_msg = "Have you correctly specified the argument `x`?")
+```
+
+Is equivalent to the following command (we're conveniently using [`magrittr`'s pipe operator](https://cran.r-project.org/web/packages/magrittr/vignettes/magrittr.html) here):
+
+```R
+ex() %>%
+  check_function("mean", not_called_msg = "Make sure to call `mean()`") %>%
+  check_arg("x", arg_not_specified_msg = "Have you specified the argument `x`"?) %>%
+  check_equal(incorrect_msg = "Have you correctly specified the argument `x`?")
+```
+
+As you can see, this second, more 'granular' version is more verbose, but it is also very explicit about what you're testing and what the feedback should be for every test. Every `check_*()` tests a single thing.
+
+The architecture consists of building 'exercise states', containing all the resources listed in the previous section. This state can be decorated with more details, such as function calls, expressions, sub-states (for testing control structures) etc.
+
 # Overview
 
-To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/testwhat/wiki/Quickstart_Guide). This wiki also goes over every test function that `testwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
+To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/testwhat/wiki/Quickstart_Guide).
+
+This wiki also goes over every test function that `testwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
+
+_NOTE_: at the end of each article, you will find some examples of the tests in a 'granular' version, using `check_*()` functions, as explained [above](https://github.com/datacamp/testwhat/wiki#Behind_the_scenes).
 
 **Basic functions**
 
