@@ -211,3 +211,51 @@ which is perfectly valid as well. That's why the following SCT would be more app
     test_output_contains("10", incorrect_msg = "Did you correctly print out the sum?")
     ```
 
+### Example 5: Allowing for different solutions
+
+A typical example of this is an exercise with the `plot()` function:
+
+    *** =pre_exercise_code
+    ```{r}
+    df <- data.frame(time = seq(0, 2*pi, 0.01))
+    df$res <- sin(df$time)
+    ```
+
+    *** =solution
+    ```{r}
+    # create a plot of res vs time
+    plot(df$time, df$res)
+    ```
+
+All of the following submissions should pass:
+
+- `plot(df$time, df$res)`
+- `plot(df[['time']], df[['res']])`
+- `plot(res ~ time, data = df)`
+- `plot(df$res ~ df$time)`
+
+However, if you simply use
+
+    *** =sct
+    ```{r}
+    test_function("plot", args = c("x", "y"))
+    ```
+
+The third and fourth plot won't work, because the solution code does not contain the calls to compare to. You can use the more granular `check_*()` functions in combination with `test_or()` and `override_solution()`. As the name suggests, this temporarily overrides the solution so that you can use `check_function()` for different possibilities.
+
+    *** =sct
+    ```{r}
+    test_or({
+      fun <- ex() %>% check_function('plot')
+      fun %>% check_arg('x') %>% check_equal()
+      fun %>% check_arg('y') %>% check_equal()
+    }, {
+      fun <- ex() %>% override_solution('plot(res ~ time, data = df)') %>% check_function('plot')
+      fun %>% check_arg('formula') %>% check_equal()
+      fun %>% check_arg('data') %>% check_equal()
+    }, {
+      ex() %>% override_solution('plot(df$res ~ df$time)') %>% check_function('plot') %>% check_arg('formula') %>% check_equal()
+    })
+    ```
+
+
