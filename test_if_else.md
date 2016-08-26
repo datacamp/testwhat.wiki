@@ -2,7 +2,7 @@
     test_if_else(index = 1,
                  if_cond_test = NULL,
                  if_expr_test = NULL,
-                 else_expr_test = NULL, 
+                 else_expr_test = NULL,
                  not_found_msg = NULL,
                  missing_else_msg = NULL)
 
@@ -28,10 +28,10 @@ Suppose an exercise asks the student to write an if-else statement that checks w
 	*** =sct
 	```{r}
 	test_object("x") # to check whether x was correctly defined
-    test_if_else(if_cond_test = test_student_typed("x"),
-                 if_expr_test = test_function("print", "x"),
-                 else_expr_test = test_function("print", "x"))
-    success_msg("Great job!")
+  test_if_else(if_cond_test = test_student_typed("x"),
+               if_expr_test = test_function("print", "x"),
+               else_expr_test = test_function("print", "x"))
+  success_msg("Great job!")
 	```
 
 The `test_if_else()` function parses the if-else statement, and sees if it structure corresponds with the if-else statement that is found in the solution: for example, if there's an else statement in the solution, there should also be one in the student's submission.
@@ -40,7 +40,18 @@ Next, it chops up the if-else statement into its composing parts: the if conditi
 
 `index` becomes important when you want to test the correctness of different if else constructs in the same submission. `index = 2`, for example, will select the second if-else construct from both the student and solution code and take the same steps as highlighted above:
 
-With `not_found_msg` you can override the automatically generated message that is presented in case no if else statement or not enough if-else statements were found. With `missing_else_msg` you can override the message that is presented when no else part is found. 
+With `not_found_msg` you can override the automatically generated message that is presented in case no if else statement or not enough if-else statements were found. With `missing_else_msg` you can override the message that is presented when no else part is found.
+
+Note: the `check_*()` equivalent of this SCT:
+
+  *** =sct
+  ```{r}
+  ex() %>% check_object("x")
+  ifelse <- ex() %>% check_if_else()
+  ifelse %>% check_cond() %>% check_code("x")
+  ifelse %>% check_if() %>% check_function("print") %>% check_arg("x") %>% check_equal()
+  ifelse %>% check_else() %>% check_function("print") %>% check_arg("x") %>% check_equal()
+  ```
 
 ### if, else if, else
 
@@ -65,7 +76,7 @@ as if it follows this structure:
 
       }
     }
-         
+
 If you want to test such a piece of code, you therefore need a `test_if_else()` call inside the `else_expr_test` argument of your top-level `test_if_else` call.
 
 ### Caution

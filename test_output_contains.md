@@ -30,6 +30,13 @@ To test whether the student correctly printed out this data, you can use the fol
 
 You simply pass the expression that would generate the correct printout as an expression, and `test_output_contains()` takes care of the rest. You can also use a custom `incorrect_msg` to give meaningful feedback to the student.
 
+Note: the `check_*()` alternative of this SCT:
+
+        *** =sct
+        ```{r}
+        ex() %>% check_output_expr("mtcars[4, ]", missing_msg = "Have you used ... ")
+        ```
+
 ### Caution
 
 You have to make sure that the expression you pass to `test_output_contains()` can be executed without issues. If an error occurs when `test_output_contains` executes `expr`, a backend error will be generated.

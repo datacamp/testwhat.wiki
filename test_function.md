@@ -30,6 +30,15 @@ The following SCT tests whether the `round()` function is used correctly:
     success_msg("Nice job!")
     ```
 
+The `check_*()` alternative of this SCT is:
+
+    *** =sct
+    ```{r}
+    fun <- ex() %>% check_function("round")
+    fun %>% check_arg("x") %>% check_equal()
+    fun %>% check_arg("digits") %>% check_equal()
+    ```
+
 To find out which arguments you have to specify in `args`, you can use `args(round)`. This will show that the names of the arguments of the `round()` function are `x` and `digits`. When a student submits his code and SCT is executed, `test_function()` tests whether the student has called the function `round()` and checks whether the values of the arguments are the same as in the solution. So in this case, it tests whether `round()` is used with the `x` argument equal to `pi` and the second argument equal to `3`. `test_function()` figures out the values of these arguments from the solution code and the solution environment that corresponds with it. The above SCT would accept all of the following submissions:
 
 - `round(pi, 3)`
@@ -55,12 +64,25 @@ Have a look at the same SCT as above, but this time with custom messages:
 
     *** =sct
     ```{r}
-    test_fucntion("round", args = c("x", "digits"),
+    test_function("round", args = c("x", "digits"),
                   not_called_msg = "Have you used `round()` to round `pi`?",
                   args_not_specified = "Have you specified both the number to round and to how many digits this number should be rounded?",
                   incorrect_msg = c("Have you correctly specified that `round()` should round `pi`?",
                                     "Have you correctly set the `digits` argument to 3?"))
     success("Nice job!")
+    ```
+
+The `check_*()` alternative of this SCT is:
+
+    *** =sct
+    ```{r}
+    fun <- ex() %>% check_function("round", not_called_msg = "Have you used `round()` to round `pi`?")
+    fun %>%
+      check_arg("x", arg_not_specified_msg = "Have you specified the number to round?") %>%
+      check_equal("Have you correctly specified that `round()` should round `pi`?")
+    fun %>%
+      check_arg("digits", arg_not_specfied_msg = "Have you specified to how many digits the number should be rounded?") %>%
+      check_equal("Have you correctly set the `digits` argument to 3?")
     ```
 
 #### `eval`

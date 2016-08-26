@@ -1,8 +1,8 @@
-    test_function_definition(name, 
-                             function_test = NULL, 
-                             body_test = NULL, 
-                             undefined_msg = NULL, 
-                             incorrect_number_arguments_msg = NULL) 
+    test_function_definition(name,
+                             function_test = NULL,
+                             body_test = NULL,
+                             undefined_msg = NULL,
+                             incorrect_number_arguments_msg = NULL)
 
 In more advanced courses, you'll sometimes want students to define their own functions. With `test_function_definition()` it is possible to test such user-defined functions in a robust way.
 
@@ -62,3 +62,19 @@ For completeness, we've also added a `test_correct()` construct that uses `test_
 
 As usual, `test_function_definition()` can generate messages that you can override: `undefined_msg` is used when the function is not defined; `incorrect_number_arguments_msg` is used when the number of arguments in the user-defined function does not correspond to the number of arguments in the solution-defined function. For other feedback messages, you can use the message arguments of the functions that you use in the sub-SCTs (`function_test` and `body_test`).
 
+Note: the alternative SCT with `check_*()` functions:
+
+    *** =sct
+    ```{r}
+    fundef <- ex() %>% check_fun_def("my_fun")
+    fundef %>% check_arguments()
+    fundef %>% check_call(1, 2) %>% test_result()
+    fundef %>% check_call(-1, 2) %>% test_result()
+    fundef %>% check_call(1, -2) %>% test_result()
+    fundef %>% check_call(-1, -2) %>% test_result()
+    body <- fundef %>% check_body()
+    body %>% check_function("abs", index = 1)
+    body %>% check_function("abs", index = 2)
+    test_correct(ex() %>% check_object("result") %>% check_equal(),
+                 ex() %>% check_function("my_fun"))
+    ```

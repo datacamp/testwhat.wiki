@@ -1,13 +1,14 @@
 
-    test_output_regex(pattern,
-                      fixed = FALSE,
-                      times = 1,
-                      incorrect_msg = NULL)
+    check_output(state,
+                 regex,
+                 fixed = FALSE,
+                 trim = FALSE,
+                 times = 1,
+                 missing_msg = NULL,
+                 append = TRUE)
 
 
-** NOTE: this function will no longer be available in the future to keep consistency! **
-
-`test_output_regex()` enables you to check for patterns or literal matches in the output the student generated with his or her submission. Where `test_output_contains()` executes the `expr` argument you pass it and then tries to match it to the student's output, the `test_output_regex()` function doesn't perform any execution: it simply looks for matches for the `pattern` you specify. With `fixed` you can control whether the match should be literal (no regex). With `times` you can specify how often a match should be found. As usual, you can use `incorrect_msg` to override the automatically generated feedback message in case of a failure.
+`check_output()` enables you to check for patterns or literal matches in the output the student generated with his or her submission. Where `test_output_contains()` (or `check_output_expr()`) executes the `expr` argument you pass it and then tries to match it to the student's output, the `check_output()` function doesn't perform any execution: it simply looks for matches for the `pattern` you specify. With `fixed` you can control whether the match should be literal (no regex). With `times` you can specify how often a match should be found. You can use `missing_msg` to override the automatically generated feedback message in case of a failure.
 
 ### Example 1
 
@@ -23,8 +24,8 @@ To allow for different names here, you can use the following SCT:
 
     *** =sct
     ```{r}
-    test_output_regex("[M|m]y name is [a-zA-Z]+?",
-                      incorrect_msg = "Have you printed out your name?")
+    ex() %>% check_output("[M|m]y name is [a-zA-Z]+?",
+                          missing_msg = "Have you printed out your name?")
     success_msg("Nice job!")
     ```
 

@@ -1,9 +1,9 @@
 
-    test_object(name, 
-                eq_condition = "equivalent", 
-                eval = TRUE, 
-                undefined_msg = NULL, 
-                incorrect_msg = NULL) 
+    test_object(name,
+                eq_condition = "equivalent",
+                eval = TRUE,
+                undefined_msg = NULL,
+                incorrect_msg = NULL)
 
 `test_object()` enables you to test whether a student correctly defined an object.
 
@@ -27,6 +27,14 @@ You don't care too much about how `x` was created, as long as it's defined and r
     success_msg("Nice job!")
     ```
 
+The `check_*()` version of this SCT:
+
+    *** =sct
+    ```{r}
+    ex() %>% check_object("x") %>% check_equal()
+    success_msg("Nice job!")
+    ```
+
 `test_object()` will check if the variable `x` is defined and has the same value as `x` has in the solution environment. All of the following student submissions will be accepted by `test_object()`:
 
 - `x <- 15`
@@ -35,9 +43,35 @@ You don't care too much about how `x` was created, as long as it's defined and r
 
 How the object `x` came about does not matter: only the end result, the actual content of `x`, matters.
 
-`eval = TRUE` by default; if you set it to `FALSE`, only the existence of the object `x` will be checked; its content will not be compared to the object `x` that's in the solution environment.
+### Example 2: `eval`
 
-### Example 2: `eq_condition`
+Inside `test_object()`, `eval = TRUE` by default; if you set it to `FALSE`, only the existence of the object `x` will be checked; its content will not be compared to the object `x` that's in the solution environment.
+
+Say that you want the student to create an object `x`, but you don't care what the contents of the variable are:
+
+    *** =solution
+    ```{r}
+    # Create an arbitrary object x
+    x <- 123
+    ```
+
+To check this:
+
+    *** =sct
+    ```{r}
+    test_object("x", eval = FALSE)
+    success_msg("Arbitrary, I like that.")
+    ```
+
+For the `check_*()` version of this SCT, simply remove the `check_equal()` part:
+
+    *** =sct
+    ```{r}
+    ex() %>% check_object("x")
+    success_msg("Arbitrary, I like that.")
+    ```
+
+### Example 3: `eq_condition`
 
 The argument `eq_condition` becomes important when working with data structures that can contain names, such as vectors and lists. Suppose you have the following solution:
 
@@ -57,7 +91,9 @@ To test this list, you can use:
 
 `eq_condition = "equivalent" by default, meaning that the names of the data structure are not checked. If the student creates a list `l` as follows:
 
-    l <- list(d = 2, e = 3, f = 4)
+```R
+l <- list(d = 2, e = 3, f = 4)
+```
 
 it will also be accepted. If you set `eq_condition = "equal"`, the data structure's attributes, such as its names, are also checked. If you use `test_object("l", eq_condition = "equal")` the student submission above will not be accepted.
 

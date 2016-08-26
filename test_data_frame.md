@@ -45,3 +45,12 @@ To check whether the student correctly added this column, you can use the follow
                     incorrect_msg = "Have you correctly calculated the column `tot` based on `count1` and `count2`?")
     ```
 
+The SCT with `check_*()` functions would look as follows:
+
+    *** =sct
+    ```{r}
+    ex() %>% check_object("df", undefined_msg = "Make sure to not remove `df`!") %>%
+      check_column("tot", col_missing_msg = "Have you added the column `tot` to `df`?") %>%
+      check_equal(incorrect_msg = "Have you correctly calculated the column `tot` based on `count1` and `count2`?")
+    ```
+

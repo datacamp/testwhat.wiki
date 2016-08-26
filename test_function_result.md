@@ -30,26 +30,47 @@ One way to solve this is with `test_output_contains()`, but this does not explic
     success_msg("sweet")
     ```
 
+The `check_*()` equivalent of this SCT is:
+
+    *** =sct
+    ```{r}
+    ex() %>% check_function("sum") %>% check_result() %>% check_equal()
+    success_msg("sweet")
+    ```
+
 The above SCT would accept all of the following submissions:
 
 - `sum(5:1)`
 - `sum(c(1, 2, 4, 3, 5))`
 - `x <- c(1, 2, 3, 4, 5); sum(x)`
 
-### Example 2
 
-Suppose you want the student to build a list but you don't care about the order of the list elements:
+### Example 2: Operator results
+
+With `testwhat`'s `check_*()` functions, you can also check whether operators have been called and what their result is:
+
+`check_operator()` allows you to check whether the student used inline operators. These inline operators include mathematical operators such as `+`, `-`, `*`, `%`, `%%`, and `^`, but also relational and logical operators: `>`, `<`, `<=`, `>=`, `==`, `!=`, `&`, `&&`, `|`, `||` and `!`. In combination with the `check_result()` and `check_equal()` functions, you can check whether the result of calling the operator corresponds to that in the solution.
+
+Suppose you want the student to calculate the sum of 8 and 12, as follows:
 
     *** =solution
     ```{r}
-    # Build a list
-    a <- list(a = 2, b = 3, c = 5)
+    8 + 12
     ```
 
-You can use the `ordered` argument of `test_function_result()` to inform `testwhat` that you don't care about the order of the elements in the result of the function call:
+An SCT to test this would be:
 
     *** =sct
     ```{r}
-    test_function_result("list", ordered = FALSE)
-    success_msg("sweet")
+    ex() %>% check_operator("+") %>% check_result() %>% check_equal()
+    success_msg("Great job!")
     ```
+
+All of the following submissions would be accepted:
+
+    - `8 + 12`
+    - `2 + 3; 8 + 12`
+    - `8 + 12; 8 + 12`
+    - `4 * 5; 7 * 3; a <- 8; a + 12`
+
+
