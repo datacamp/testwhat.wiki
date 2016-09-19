@@ -89,7 +89,7 @@ To test this list, you can use:
     success_msg("Nice job!")
     ```
 
-`eq_condition = "equivalent" by default, meaning that the names of the data structure are not checked. If the student creates a list `l` as follows:
+`eq_condition = "equivalent"` by default, meaning that the names of the data structure are not checked. If the student creates a list `l` as follows:
 
 ```R
 l <- list(d = 2, e = 3, f = 4)
