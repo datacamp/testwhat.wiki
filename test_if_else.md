@@ -28,10 +28,10 @@ Suppose an exercise asks the student to write an if-else statement that checks w
 	*** =sct
 	```{r}
 	test_object("x") # to check whether x was correctly defined
-  test_if_else(if_cond_test = test_student_typed("x"),
-               if_expr_test = test_function("print", "x"),
-               else_expr_test = test_function("print", "x"))
-  success_msg("Great job!")
+	test_if_else(if_cond_test = test_student_typed("x"),
+	             if_expr_test = test_function("print", "x"),
+	             else_expr_test = test_function("print", "x"))
+	success_msg("Great job!")
 	```
 
 The `test_if_else()` function parses the if-else statement, and sees if it structure corresponds with the if-else statement that is found in the solution: for example, if there's an else statement in the solution, there should also be one in the student's submission.
