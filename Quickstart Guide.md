@@ -31,10 +31,10 @@ Suppose the exercise asks the student to calculate the mean of all single-digit 
 		*** =sample_code
 		```{r}
 		# Calculate the mean of all single digit numbers and assign the result to 'm'
-		
+
 
 		# print the result to the console
-		
+
 		```
 
 		*** =solution
@@ -55,12 +55,12 @@ Suppose the exercise asks the student to calculate the mean of all single-digit 
 		success_msg("Great job!")
 		```
 
-The SCT uses five `pythonwhat` functions to test the correctness of the student's submission. 
+The SCT uses five `testwhat` functions to test the correctness of the student's submission.
 
 - `test_function()` tests whether the student has called the function `mean()` with the argument `x`. `testwhat` parses the entire student submission to see whether the functions were called in a similar fashion. The actual value of the arguments is checked: `mean(c(0,1,2:7,8,9))` would also be accepted, for example.
 - `test_object()` here tests whether the resulting object `m` is defined by the student, and whether its value corresponds to the value `m` in the solution environment.
 - `test_output_contains()` checks whether the output that is generated when evaluating the expression `m`, is available in the output the student generated with his or her submission.
-- `test_error()` checks whether the student's submission generated an error. 
+- `test_error()` checks whether the student's submission generated an error.
 - Finally, `success_msg()` specifies the success message that is presented to the student if he or she solved the exercise correctly.
 
 There are still some things that can be done better here. Say, for example, that the student chose to calculate the mean with a combination of `sum()` and `length()`, like this:
@@ -75,9 +75,9 @@ This should be accepted as well. Only when the object wasn't correct, should the
     test_correct({
       test_object("m")
     }, {
-      test_function("mean", args = "x")	
+      test_function("mean", args = "x")
     })
-    
+
     test_output_contains("m")
     test_error()
     success_msg("Great job!")
@@ -91,7 +91,7 @@ Notice here, that not a single feedback message was specified manually. `testwha
     test_correct({
       test_object("m")
     }, {
-      test_function("mean", args = "x")	
+      test_function("mean", args = "x")
     })
 
     test_output_contains("m", incorrect_msg = "Don't forget to print the value of `m` to the console.")
