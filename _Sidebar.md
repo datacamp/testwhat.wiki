@@ -48,4 +48,4 @@
 
 [**allow_solution_error**](https://github.com/datacamp/testwhat/wiki/allow_solution_error)
 
-[**Block solution execution**](https://github.com/datacamp/testwhat/wiki/Block_Solution_Execution)
+[**Block solution execution**](https://github.com/datacamp/testwhat/wiki/Block_solution_execution)
