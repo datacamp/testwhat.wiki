@@ -1,5 +1,4 @@
-
-    '___BLOCK_SOLUTION_EXEC___'
+# Block solution execution
 
 An issue with R packages is that they're often not developed by software developers. Sometimes, very specialized R packages only work in a certain context. More specifically, some packages expect data to be available in the global environment (the top of the search path).
 
