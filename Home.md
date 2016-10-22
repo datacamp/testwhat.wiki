@@ -85,6 +85,7 @@ _NOTE_: at the end of each article, you will find some examples of the tests in 
 
 - [Randomness](https://github.com/datacamp/testwhat/wiki/Randomness)
 - [allow_solution_error()](https://github.com/datacamp/testwhat/wiki/allow_solution_error)
+- [Block solution execution](https://github.com/datacamp/testwhat/wiki/block_solution_execution)
 
 All these functions are also documented inside the `testwhat` source code itself. Follow the instructions in the [README](https://github.com/datacamp/testwhat) to install and load the package. Next, you can use `?function_name` to read through its documentation.
 

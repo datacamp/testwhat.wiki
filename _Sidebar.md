@@ -47,3 +47,5 @@
 [**Randomness**](https://github.com/datacamp/testwhat/wiki/Randomness)
 
 [**allow_solution_error**](https://github.com/datacamp/testwhat/wiki/allow_solution_error)
+
+[**Block solution execution**](https://github.com/datacamp/testwhat/wiki/block_solution_execution)
