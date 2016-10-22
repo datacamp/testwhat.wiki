@@ -35,7 +35,7 @@ because `test_object()` will look for `x` in the solution environment and not fi
 
     *** =sct
     ```r
-    ex() %>% override_solution(x = 5) %>% check_object('x')
+    ex() %>% override_solution(x = 5) %>% check_object('x') %>% check_equal()
     ```
 
 
