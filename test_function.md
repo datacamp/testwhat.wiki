@@ -123,8 +123,8 @@ To test both these function calls, you'll need the following SCT:
 
     *** =sct
     ```{r}
-    test_function("round", index = 1)
-    test_function("round", index = 2)
+    test_function("round", args = "x", index = 1)
+    test_function("round", args = "x", index = 2)
     success_msg("Two in a row, great!")
     ```
 
@@ -139,7 +139,53 @@ This means that all of the following student submissions would be accepted:
 
 Of course, you can also specify all other arguments to customize your test, such as `eval`, `args`, `not_called_msg` and `incorrect_msg`.
 
-### Example 3: Advanced Automatic Feedback
+### Example 3: Multiple function calls (2)
+
+As you can see from the previous example, `check_function` and `test_function()` (which uses `check_function()` behind the scenes), are pretty robust. When you're checking a function call, `check_function()` will look for all 'possible candidates' to match the function call in the solution. This can have some nasty side effects, though. Similar to the previous example, suppose that you want the student to use `round()` twice, but you only want to test the second `round()` call:
+
+    *** =solution
+    ```{r}
+    # Call round on pi
+    round(pi, 3)
+
+    # Call round on e
+    round(exp(1), 3)
+    ```
+
+An possible SCT would look like this then:
+
+    *** =sct
+    ```{r}
+    test_function("round", args = "x", index = 2)
+    # ex() %>% check_function("round") %>% check_arg("x") %>% check_equal() # equivalent
+    ```
+
+Suppose now that the student submits the following answer
+
+```R
+# Call round on pi
+round(pi, 3)
+
+# Call round on e
+round(exp(2), 3)
+```
+
+If you try this out, you'll see that `pi` will be highlighted, in the first call. This should be the second call, right? Here's why it happens, step by step:
+
+- `check_function("round")` looks for all calls of `round()` in the student's code. It finds two: on line 2 and on line 4.
+- Next, `check_arg("x")` checks whether the `x` argument is specified. It sees that both calls of `round()` do so, so both calls are still candidate to match the solution's function call.
+- Next, `check-equal()` checks if the actual value of `x` carresponds to the value of that argument in the solution. More specifically, it looks for a `x` argument that equals `exp(1)`. It checks the `x` argument of the first `round()` call and sees it's no good. Then it checks the `x` argument of the second `round()` call and sees it's no good either. At this point the SCT fails, and simply the first function of the candidates, the one at line 2, is highlighted as the incorrect one.
+
+You can solve this by 'ruling out' the first `round()` call as a candidate, by simply using `test_function('round', arg = 'x', index = 1)`, or its `check_` equivalent beforehand:
+
+```R
+test_function("round", args = "x", index = 1)
+test_function("round", args = "x", index = 2)
+```
+
+This way, the first `round()` call will not be considered as a candidate anymore by the time you're checking the second `round()` call. If you submit the same student code for this SCT, you will see that highlighting happens correctly this time.
+
+### Example 4: Advanced Automatic Feedback
 
 The automatic messages that are generated when the student makes mistakes of different kinds is continuously improved to be as insightful as possible. For example, when the solution expects:
 
@@ -155,7 +201,7 @@ print("1.1234")
 
 An SCT that contains `test_function("print", args = "x")` will generate the message: "Have you correctly specified the argument `x` inside `print()`? You specified a character string, while it should be a number.". When comparing character strings between student and solution, this comparison goes further, hinting about potential incorrect capitalization, incorrect spacing, incorrect punctuation or possible typos.
 
-### Example 4: `...` argument
+### Example 5: `...` argument
 
 Behind the scenes `test_function()` uses the `match.call()` function, to match the arguments to the function parameters. As an example, all of these different but equivalent ways to call the `grepl()` function:
 
@@ -233,7 +279,7 @@ which is perfectly valid as well. That's why the following SCT would be more app
     test_output_contains("10", incorrect_msg = "Did you correctly print out the sum?")
     ```
 
-### Example 5: Allowing for different solutions
+### Example 6: Allowing for different solutions
 
 A typical example of this is an exercise with the `plot()` function:
 
