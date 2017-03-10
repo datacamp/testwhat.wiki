@@ -49,3 +49,5 @@
 [**allow_solution_error**](https://github.com/datacamp/testwhat/wiki/allow_solution_error)
 
 [**Block solution execution**](https://github.com/datacamp/testwhat/wiki/Block-Solution-Execution)
+
+[**Post execution code**](https://github.com/datacamp/testwhat/wiki/Post-execution-code)
