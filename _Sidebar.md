@@ -2,6 +2,8 @@
 
 [**Quickstart Guide**](https://github.com/datacamp/testwhat/wiki/Quickstart_Guide)
 
+[**Interactive Tutorial**](https://datacamp.github.io/courses-testwhat-tutorial/testing-objects.html)
+
 ***
 
 [**test_mc**](https://github.com/datacamp/testwhat/wiki/test_mc)
