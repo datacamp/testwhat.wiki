@@ -1,10 +1,10 @@
 # testwhat?
 
-**[See interactive examples here](https://datacamp.github.io/courses-testwhat-tutorial/testing-objects.html)**
-
 A major part of DataCamp's interactive learning is centered around automated and meaningful feedback. When a student submits an incorrect answer, the system tells the student what he or she is doing wrong. This happens through so-called submission correctness tests, or SCTs. An SCT is a test script that compares the different steps in a student's submission to the ideal solution, and generates meaningful feedback along the way.
 
 `testwhat` is an R package that can help you write these SCTs for interactive R exercises on DataCamp. It allows you to easily compare parts in the student's submission with the solution code. The `testwhat` package is a wrapper around [Hadley Wickham's `testthat` package](https://github.com/hadley/testthat), the standard of unit testing in R. `testwhat` provides a bunch of functions to test object definitions, function calls, function definitions, for loops, while loops, and many more. You can also use `testwhat` to write custom unit tests. `testwhat` automatically generates meaningful feedback that's specific to the student's mistake; you can also choose to override this feedback with custom messages.
+
+**[See interactive SCT examples here](https://datacamp.github.io/courses-testwhat-tutorial/testing-objects.html)**
 
 Writing SCTs, for which `testwhat` is built, is only one part of creating DataCamp exercises. For general documentation on creating R courses on DataCamp, visit the [Teach Documentation](https://www.datacamp.com/teach). To write SCTs for Python exercises on DataCamp, have a look at [pythonwhat](https://github.com/datacamp/pythonwhat).
 
