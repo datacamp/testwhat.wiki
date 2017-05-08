@@ -94,6 +94,4 @@ All these functions are also documented inside the `testwhat` source code itself
 
 For more full examples of SCTs for R exercises on DataCamp, check out the [source files of the introduction to R course](http://www.github.com/datacamp/courses-intro-to-r). In the chapter files there, you can can see the SCTs that have been written for several exercises.
 
-To test your understanding of writing SCTs for R exercises on the DataCamp platform, you can take the course [Writing SCTs with testwhat](https://www.datacamp.com/courses/writing-scts-with-testwhat) course.
-
 After reading through this documentation, we hope writing SCTs for R exercises on DataCamp becomes a painless experience. If this is not the case and you think improvements to `testwhat` and this documentation are possible, [please let us know](mailto:content-engineering@datacamp.com)!
