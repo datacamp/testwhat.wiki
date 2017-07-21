@@ -2,22 +2,16 @@ An issue with R packages is that they're often not developed by software develop
 
 For `testwhat` and DataCamp's R Backend it communicates with, this can cause problems: there's a solution enviroment and a student environment (so that `testwhat` can easily compare objects that student created with the object that they should've created, for example with `test_object()`). If the code that's executed in the solution environment implicitly expects data to be available in the global environment (which is the student environment), things get messed up.
 
-To circumvent these errors, you can now include the following line of code to your pre-exercise code (the quotes are not required, but advised, as they make the line valid R code, so it doesn't cause any problems in the future, if we decide to go about things differently):
+To circumvent these errors, you can use the `SingleProcessExercise`. This is the same as a `NormalExercise`, but the backend will not execute the solution code in the solution environment, and the issues won't appear. This does limit the power of the SCT: there are no objects available in the solution environment to compare with now. There are ways to work around this, though.
 
-```R
-'___BLOCK_SOLUTION_EXEC___'
-```
-
-If this line of code is found by the backend, the solution code will not be executed in the solution environment, and the issues won't appear. This does limit the power of the SCT: there are no objects available in the solution environment to compare with now. There are ways to work around this, though.
-
-### Example 1
+### Example
 
 Suppose you want to test simple assignment, but for some reason you don't want the solution code to execute in the solution environment:
 
-    *** =pre_exercise_code
-    ```r
-    '___BLOCK_SOLUTION_EXEC___'
-    ```
+    --- type:SingleProcessExercise 
+    ## Test exercise
+
+    ... (content here)
 
     *** =solution
     ```r
@@ -37,8 +31,3 @@ because `test_object()` will look for `x` in the solution environment and not fi
     ```r
     ex() %>% override_solution(x = 5) %>% check_object('x') %>% check_equal()
     ```
-
-
-
-
-
