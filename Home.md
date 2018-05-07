@@ -1,8 +1,8 @@
 # testwhat?
 
-**[See interactive SCT examples here](https://datacamp.github.io/courses-testwhat-tutorial/testing-objects.html)**
+To understand what `testwhat` was built for, start by reading [this article](http://authoring.datacamp.com/courses/sct.html) that introduces the concept of Submission Correctness tests.
 
-Writing SCTs, for which `testwhat` is built, is only one part of creating DataCamp exercises. For general documentation on creating R courses on DataCamp, visit the [Authoring Documentation](https://authoring.datacamp.com).
+**[See interactive SCT examples here](https://datacamp.github.io/courses-testwhat-tutorial/testing-objects.html)**
 
 ## Behind the scenes
 
@@ -32,9 +32,7 @@ The architecture consists of building 'exercise states', containing all the reso
 
 # Overview
 
-To get started, make sure to check out the [Quickstart Guide](https://www.github.com/datacamp/testwhat/wiki/Quickstart_Guide).
-
-This wiki also goes over every test function that `testwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
+This wiki goes over every test function that `testwhat` features, explaining all arguments and covering different use cases. They will give you an idea of how, why and when to use them.
 
 _NOTE_: at the end of each article, you will find some examples of the tests in a 'granular' version, using `check_*()` functions, as explained [above](https://github.com/datacamp/testwhat/wiki#behind-the-scenes).
 

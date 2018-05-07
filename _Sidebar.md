@@ -1,7 +1,5 @@
 [**Home**](https://github.com/datacamp/testwhat/wiki)
 
-[**Quickstart Guide**](https://github.com/datacamp/testwhat/wiki/Quickstart_Guide)
-
 [**Interactive Tutorial**](https://datacamp.github.io/courses-testwhat-tutorial/testing-objects.html)
 
 ***
