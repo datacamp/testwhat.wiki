@@ -2,21 +2,11 @@
 
 ***
 
-[**test_mc**](https://github.com/datacamp/testwhat/wiki/test_mc)
-
-[**test_student_typed**](https://github.com/datacamp/testwhat/wiki/test_student_typed)
-
 [**test_output_contains**](https://github.com/datacamp/testwhat/wiki/test_output_contains)
 
 [**test_output_regex**](https://github.com/datacamp/testwhat/wiki/test_output_regex)
 
 [**test_object**](https://github.com/datacamp/testwhat/wiki/test_object)
-
-[**test_predefined_objects**](https://github.com/datacamp/testwhat/wiki/test_predefined_objects)
-
-[**test_function**](https://github.com/datacamp/testwhat/wiki/test_function)
-
-[**test_function_result**](https://github.com/datacamp/testwhat/wiki/test_function_result)
 
 [**test_operator**](https://github.com/datacamp/testwhat/wiki/test_operator)
 
@@ -47,5 +37,3 @@
 [**allow_solution_error**](https://github.com/datacamp/testwhat/wiki/allow_solution_error)
 
 [**Block solution execution**](https://github.com/datacamp/testwhat/wiki/Block-Solution-Execution)
-
-[**Post execution code**](https://github.com/datacamp/testwhat/wiki/Post-execution-code)
