@@ -1,28 +1,8 @@
 # testwhat?
 
-A major part of DataCamp's interactive learning is centered around automated and meaningful feedback. When a student submits an incorrect answer, the system tells the student what he or she is doing wrong. This happens through so-called submission correctness tests, or SCTs. An SCT is a test script that compares the different steps in a student's submission to the ideal solution, and generates meaningful feedback along the way.
-
-`testwhat` is an R package that can help you write these SCTs for interactive R exercises on DataCamp. It allows you to easily compare parts in the student's submission with the solution code. The `testwhat` package is a wrapper around [Hadley Wickham's `testthat` package](https://github.com/hadley/testthat), the standard of unit testing in R. `testwhat` provides a bunch of functions to test object definitions, function calls, function definitions, for loops, while loops, and many more. You can also use `testwhat` to write custom unit tests. `testwhat` automatically generates meaningful feedback that's specific to the student's mistake; you can also choose to override this feedback with custom messages.
-
 **[See interactive SCT examples here](https://datacamp.github.io/courses-testwhat-tutorial/testing-objects.html)**
 
-Writing SCTs, for which `testwhat` is built, is only one part of creating DataCamp exercises. For general documentation on creating R courses on DataCamp, visit the [Teach Documentation](https://www.datacamp.com/teach). To write SCTs for Python exercises on DataCamp, have a look at [pythonwhat](https://github.com/datacamp/pythonwhat).
-
-# How does it work?
-
-When a student starts an exercise on DataCamp, an R session is started and the `pre_exercise_code` (PEC) is run. This code, that the author specifies, initializes the R workspace with data, loads relevant packages etc., such that students can start coding the essence of the topics treated. Next, a separate solution environment is created, in which the same PEC and actual solution code, also coded by the author, is executed.
-
-When a student submits an answer, his or her submission is executed and the output is shown in the R Console. Then, the correctness of the submission is checked by executing the Submission Correctness Test, or SCT. Basically, your SCT is an R script with calls to `testwhat` test functions. `testwhat` features a variety of functions to test a user's submission in different ways; examples are `test_object()`, `test_function()` and `test_output_contains()`. To do this properly, `testwhat` uses several resources:
-
-- The student submission as text, to e.g. figure out which functions have been called.
-- The solution code as text, to e.g. figure out whether the student called a particular function in the same way as it is called in the solution.
-- The student environment, to e.g. figure out whether a certain object was created.
-- The solution environment, to e.g. figure out whether an object that the student created corresponds to the object that was created by the solution.
-- The output that's generated when executing the student code, to e.g. figure out if the student printed out something.
-
-If, during execution of the SCT, a test function notices a mistake, an appropriate feedback will be generated and presented to the student. It is always possible to override these feedback messages with your own messages. Defining custom feedback will make your SCTs longer and they may be error prone (typos, etc.), but they typically give the exercise a more natural and personalized feel.
-
-If all test functions pass, a success message is presented to the student. `testwhat` has some messages in store from which it can choose randomly, but you can override this with the `success_msg()` function.
+Writing SCTs, for which `testwhat` is built, is only one part of creating DataCamp exercises. For general documentation on creating R courses on DataCamp, visit the [Authoring Documentation](https://authoring.datacamp.com).
 
 ## Behind the scenes
 
