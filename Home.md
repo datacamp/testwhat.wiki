@@ -1,0 +1,1 @@
+Documentation as moved to https://datacamp.github.io/testwhat.
